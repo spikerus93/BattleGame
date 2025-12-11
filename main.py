@@ -9,7 +9,9 @@ class Hero:
         self.attack_power = attack_power
 
     def attack(self, other):
-        print(f"Атакует другого героя {other.name}")
+        print(f"{self.name} атакует {other.name}")
+        other.health -= self.attack_power
+        print(f"После атаки {other.name} осталось здоровья: {other.health}")
 
     def is_alive(self):
         return self.health > 0
@@ -21,46 +23,51 @@ class Game(Hero):
         self.player = player
         self.computer = computer
 
-    def start(self, player, computer, amount):
 
-        round_number = 1
+    def start(self, rounds=3):
 
-        while round_number <= 3 and self.player.is_alive() and self.computer.is_alive():
-            attack = random.choice([player, computer])
+        """
+        Запускает серию из трёх раундов, ведя учёт побед.
+        """
+        player_wins = 0
+        computer_wins = 0
 
-            print(f"\nРаунд №{round_number}")
+        for i in range(rounds):
+            print(f"\nРаунд №{i + 1}:")
+            self.player.health = 100
+            self.computer.health = 100
 
-            if attack == player:
-                player.attack(computer)
-                computer.health -= amount
-                print(f"После атаки {player.name} у {computer.name} осталось здоровья: {computer.health}")
+            while self.player.is_alive() and self.computer.is_alive():
+                attacker = random.choice([self.player, self.computer])
+                target = self.player if attacker == self.computer else self.computer
+                attacker.attack(target)
+
+            winner = self.player if player.is_alive else self.computer
+            if winner == self.player:
+                player_wins += 1
             else:
-                computer.attack(player)
-                player.health -= amount
-                print(f"После атаки {computer.name} у {player.name} осталось здоровья: {player.health}")
+                computer_wins += 1
 
-            round_number += 1
-
-        if not player.is_alive() and round_number == 3:
-            print(f"player {player.name} победил!")
-        elif not computer.is_alive() and round_number == 3:
-            print(f"computer {computer.name} победил!")
+        if player_wins > computer_wins:
+            print(f"\nОбщий победитель: {self.player.name} Результаты: ({player_wins}-{computer_wins})")
+        elif computer_wins > player_wins:
+            print(f"\nОбщий победитель: {self.computer.name} ({computer_wins}-{player_wins})")
         else:
-            print("Победила дружба!:)")
+            print("\nНичья!")
 
         print("\nИгра закончена!")
 
 
 if __name__ == "__main__":
 
-        player = Hero("Player 1")
-        computer = Hero("Computer 1")
+        player = Hero("Геракл")
+        computer = Hero("Квантом")
 
         player.is_alive()
         computer.is_alive()
 
         game = Game("Герои меча и магии", player, computer)
-        game.start(player, computer, 10)
+        game.start(player, computer)
 
 
 
