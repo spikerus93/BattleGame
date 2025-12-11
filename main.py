@@ -42,7 +42,7 @@ class Game(Hero):
                 target = self.player if attacker == self.computer else self.computer
                 attacker.attack(target)
 
-            winner = self.player if player.is_alive else self.computer
+            winner = self.player if self.player.is_alive() else self.computer
             if winner == self.player:
                 player_wins += 1
             else:
@@ -67,7 +67,7 @@ if __name__ == "__main__":
         computer.is_alive()
 
         game = Game("Герои меча и магии", player, computer)
-        game.start(player, computer)
+        game.start()
 
 
 
