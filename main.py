@@ -1,6 +1,6 @@
 # Консольная игра "Битва героев"
-from tkinter.font import names
 
+import random
 
 class Hero:
     def __init__(self, name, health=100, attack_power=20):
@@ -21,7 +21,25 @@ class Game(Hero):
         self.player = player
         self.computer = computer
 
-    def start(self):
+    def start(self, player, computer, amount):
+        while self.player.is_alive() and self.computer.is_alive():
+            attack = random.choice([player, computer])
+
+            if attack == player:
+                player.attack(computer)
+                self.health -= amount
+                print(f"После атаки {player.name} у {computer.name} осталось здоровья: {self.health}")
+            else:
+                computer.attack(player)
+                self.health -= amount
+                print(f"После атаки {computer.name} у {player.name} осталось здоровья: {self.health}")
+
+            if not player.is_alive():
+                print(f"player {player.name} победил!")
+            elif not computer.is_alive():
+                print(f"computer {computer.name} победил!")
+
+
 
 
 
