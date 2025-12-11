@@ -22,8 +22,13 @@ class Game(Hero):
         self.computer = computer
 
     def start(self, player, computer, amount):
-        while self.player.is_alive() and self.computer.is_alive():
+
+        round_number = 1
+
+        while round_number != 3 and self.player.is_alive() and self.computer.is_alive():
             attack = random.choice([player, computer])
+
+            print(f"\nРаунд №{round_number}")
 
             if attack == player:
                 player.attack(computer)
@@ -34,11 +39,14 @@ class Game(Hero):
                 self.health -= amount
                 print(f"После атаки {computer.name} у {player.name} осталось здоровья: {self.health}")
 
+            round_number += 1
+
             if not player.is_alive():
                 print(f"player {player.name} победил!")
             elif not computer.is_alive():
                 print(f"computer {computer.name} победил!")
 
+        print("\nИгра закончена!")
 
 
 
