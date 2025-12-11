@@ -32,11 +32,11 @@ class Game(Hero):
 
             if attack == player:
                 player.attack(computer)
-                self.health -= amount
+                computer.health -= amount
                 print(f"После атаки {player.name} у {computer.name} осталось здоровья: {self.health}")
             else:
                 computer.attack(player)
-                self.health -= amount
+                player.health -= amount
                 print(f"После атаки {computer.name} у {player.name} осталось здоровья: {self.health}")
 
             round_number += 1
@@ -48,6 +48,19 @@ class Game(Hero):
 
         print("\nИгра закончена!")
 
+
+if __name__ == "__main__":
+
+    while True:
+
+        player = Hero("Player 1")
+        computer = Hero("Computer 1")
+
+        player.is_alive()
+        computer.is_alive()
+
+        game = Game("Герои меча и магии", player, computer)
+        game.start(player, computer, 10)
 
 
 
