@@ -25,7 +25,7 @@ class Game(Hero):
 
         round_number = 1
 
-        while round_number != 3 and self.player.is_alive() and self.computer.is_alive():
+        while round_number <= 3 and self.player.is_alive() and self.computer.is_alive():
             attack = random.choice([player, computer])
 
             print(f"\nРаунд №{round_number}")
@@ -33,25 +33,25 @@ class Game(Hero):
             if attack == player:
                 player.attack(computer)
                 computer.health -= amount
-                print(f"После атаки {player.name} у {computer.name} осталось здоровья: {self.health}")
+                print(f"После атаки {player.name} у {computer.name} осталось здоровья: {computer.health}")
             else:
                 computer.attack(player)
                 player.health -= amount
-                print(f"После атаки {computer.name} у {player.name} осталось здоровья: {self.health}")
+                print(f"После атаки {computer.name} у {player.name} осталось здоровья: {player.health}")
 
             round_number += 1
 
-            if not player.is_alive():
-                print(f"player {player.name} победил!")
-            elif not computer.is_alive():
-                print(f"computer {computer.name} победил!")
+        if not player.is_alive() and round_number == 3:
+            print(f"player {player.name} победил!")
+        elif not computer.is_alive() and round_number == 3:
+            print(f"computer {computer.name} победил!")
+        else:
+            print("Победила дружба!:)")
 
         print("\nИгра закончена!")
 
 
 if __name__ == "__main__":
-
-    while True:
 
         player = Hero("Player 1")
         computer = Hero("Computer 1")
